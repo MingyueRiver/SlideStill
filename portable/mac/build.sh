@@ -11,7 +11,8 @@ for arch in arm64 x86_64; do
  xcrun swiftc -swift-version 5 -O -target "$arch-apple-macos13.0" mac/Main.swift -o "$arch"
 done
 lipo -create arm64 x86_64 -output "$app/MacOS/SlideStill"
-lipo -verify_arch arm64 x86_64 "$app/MacOS/SlideStill"
+lipo "$app/MacOS/SlideStill" -archs
+lipo "$app/MacOS/SlideStill" -verify_arch arm64 x86_64
 cat > "$app/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
