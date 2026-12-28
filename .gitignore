@@ -1,0 +1,8 @@
+*.exe
+*.pdb
+*.pptx
+*.ppt
+*.zip
+.vs/
+bin/
+obj/
