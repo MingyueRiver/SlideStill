@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
+          - os: macos-latest
             target: mac
             output: SlideStill-macOS.dmg
           - os: ubuntu-24.04
