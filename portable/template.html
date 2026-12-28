@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; font-src data: blob:; connect-src blob: data:">
+<title>定格 · SlideStill</title><link rel="icon" href="ICONDATA">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#102746;background:#d8ebff}body:before{content:"";position:fixed;inset:0;background:url(WALLDATA) center/cover;z-index:-1}
+main{width:min(100%,604px);margin:auto;padding:clamp(18px,4vh,44px) 22px}
+header,.row,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:17px;font-weight:650}header img{width:40px}small{font-size:13px;color:#274461}
+header small{padding:5px 12px;background:#ffffff87;border-radius:30px}
+h1{font-size:clamp(24px,5vw,30px);margin:20px 0 2px}p{margin:0 0 16px;color:#304763;font-size:14px}
+.glass{background:linear-gradient(145deg,#ffffffb8,#f7fcff75 75%,#ffffffa6);border:1px solid #ffffffee;border-radius:26px;box-shadow:0 10px 26px #1334711c,inset 0 1px 3px white;backdrop-filter:blur(19px) saturate(135%);-webkit-backdrop-filter:blur(19px) saturate(135%)}
+button,select,a{font:inherit;color:inherit;cursor:pointer;border:0;background:#ffffffad;border-radius:22px;padding:9px 15px;text-decoration:none;touch-action:manipulation}button:hover,select:hover{filter:brightness(1.05)}button:disabled{opacity:.55;cursor:default}
+#drop{width:100%;min-height:162px;text-align:center;padding:18px;display:grid;place-items:center;align-content:center;gap:6px}#drop.over{outline:3px solid #0472ef}
+#drop svg{color:#0568ec}#drop strong{font-size:18px}#drop span{color:#064eab;font-size:14px}
+section{padding:5px 18px;margin:16px 0 10px}.row{min-height:57px;font-weight:500}.row+.row{border-top:1px solid #21458322}select{font-size:14px;max-width:62%;font-weight:500}input[type=checkbox]{appearance:none;width:46px;height:28px;border-radius:18px;background:#65819f;margin:0;cursor:pointer;padding:3px}input:checked{background:#016ae7}input:before{display:block;content:"";background:white;border-radius:50%;width:22px;height:22px;transition:transform .18s}input:checked:before{transform:translateX(18px)}
+#stage{padding:13px;text-align:center}#preview{width:100%;display:block;max-height:37vh;object-fit:contain;border-radius:14px}nav{margin:10px 0}#fileName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;max-width:100%}
+#status{margin:14px 2px 10px;font-size:14px;color:#102e55;overflow-wrap:anywhere}.cta{display:block;text-align:center;background:linear-gradient(#198aff,#0052d2);color:white;box-shadow:0 7px 15px #054fc333,inset 0 1px 2px #fff9;border-radius:28px;font-size:16px;font-weight:600;width:100%;padding:13px;margin:9px 0}
+#download{background:#036551}progress{width:100%;accent-color:#0059cc}footer{text-align:center;margin-top:18px;font-size:12px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+[hidden]{display:none!important}@media(max-width:420px){main{padding:16px 14px}.row{font-size:14px}section{padding:4px 14px}nav button{font-size:13px;padding:9px 11px}}
+</style>
+<main><header><div class="brand"><img alt="" src="ICONDATA">定格 · SlideStill</div><small>本地离线版</small></header>
+<h1>制作图片版 PPT</h1><p>在这台设备上转换，文件无需上传。</p>
+<input hidden type="file" id="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+<button id="drop" class="glass"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="40" height="31" rx="6"/><path d="M24 29V14m-7 7 7-7 7 7M16 43h16M24 38v5"/></svg><strong>选择演示文稿</strong><span>点击选择或拖入 .pptx 文件</span></button>
+<div id="stage" class="glass" hidden><img id="preview" alt="幻灯片静态预览"><nav><button id="prev">上一页</button><small id="counter"></small><button id="next">下一页</button></nav><div id="fileName"></div><button id="swap">更换文件</button></div>
+<section class="glass">
+<label class="row">长边分辨率<select id="res"><option>1920</option><option selected>2560</option><option>3840</option></select></label>
+<label class="row">图片格式<select id="fmt"><option value="92">JPEG · 均衡</option><option value="78">JPEG · 更小体积</option><option value="png">PNG · 无损</option></select></label>
+<label class="row">视频页也转为图片<input type="checkbox" id="video"></label>
+</section>
+<small id="hint">默认保留视频和 GIF 动图所在的整页，保留页可能包含备注。</small>
+<div id="status" role="status">请先预览排版。复杂图表、字体和视频封面可能与原稿不同。</div>
+<progress id="progress" hidden></progress><a id="download" class="cta" hidden>保存图片版 PPTX</a><button id="go" class="cta">选择演示文稿</button>
+<footer><details><summary>使用说明与许可</summary><p>仅支持未加密的 PPTX。动画会变成静态画面。隐藏页仍在文件中。手机处理大文件时建议选 1920。分享前请检查输出，图片化不能代替脱敏。</p><pre>NOTICES</pre></details></footer></main>
+<script>CODEHERE</script></html>

@@ -1,0 +1,64 @@
+#!/usr/bin/python3
+import base64, gi, os, sys, tempfile
+gi.require_version('Gtk','3.0')
+gi.require_version('WebKit2','4.1')
+from gi.repository import Gtk, WebKit2, GLib
+from pathlib import Path
+
+root=Path('/usr/share/slidestill')
+uri=(root/'index.html').as_uri()
+window=Gtk.Window(title='定格 · SlideStill')
+window.set_default_size(610,760)
+window.connect('destroy',Gtk.main_quit)
+manager=WebKit2.UserContentManager()
+manager.register_script_message_handler('output')
+view=WebKit2.WebView.new_with_user_content_manager(manager)
+def policy(v,decision,kind):
+    if kind==WebKit2.PolicyDecisionType.NAVIGATION_ACTION and decision.get_navigation_action().get_request().get_uri()!=uri:
+        decision.ignore()
+        return True
+    return False
+view.connect('decide-policy',policy)
+buf=bytearray()
+def save(m,res):
+    global buf,name
+    s=res.get_js_value().to_string()
+    if s.startswith('name:'):
+        name=os.path.basename(s[5:])
+        buf=bytearray()
+    elif s.startswith('data:'):
+        buf.extend(base64.b64decode(s[5:]))
+    elif s=='done' and buf and name.lower().endswith('.pptx'):
+        dlg=Gtk.FileChooserDialog(title='保存图片版 PPTX',transient_for=window,action=Gtk.FileChooserAction.SAVE)
+        dlg.add_buttons('取消',Gtk.ResponseType.CANCEL,'保存',Gtk.ResponseType.OK)
+        dlg.set_current_name(name)
+        dlg.set_do_overwrite_confirmation(True)
+        try:
+            if dlg.run()==Gtk.ResponseType.OK:
+                dest=Path(dlg.get_filename())
+                with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:
+                    tmp.write(buf)
+                os.replace(tmp.name,dest)
+        except OSError as e:
+            alert=Gtk.MessageDialog(transient_for=window,buttons=Gtk.ButtonsType.OK,text=str(e))
+            alert.run()
+            alert.destroy()
+        finally:
+            dlg.destroy()
+            buf.clear()
+    else:
+        buf.clear()
+manager.connect('script-message-received::output',save)
+window.add(view)
+window.show_all()
+view.load_uri(uri)
+if '--smoke-test' in sys.argv:
+    def ready(v,event):
+        if event==WebKit2.LoadEvent.FINISHED:
+            def check(v,result,*args):
+                ok=v.evaluate_javascript_finish(result).to_boolean()
+                print('UI ready',ok,flush=True)
+                os._exit(0 if ok else 1)
+            v.evaluate_javascript("!!document.getElementById('go').onclick",-1,None,None,None,check,None)
+    view.connect('load-changed',ready)
+Gtk.main()
