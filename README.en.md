@@ -22,6 +22,8 @@ A missing font on the presentation computer can wrap a title or shift a table. S
   <img src="docs/preview.png" width="460" alt="SlideStill in Chinese with 2560 pixels and balanced JPEG selected, and video flattening off">
 </p>
 
+**[Download for Windows](https://github.com/MingyueRiver/SlideStill/releases/latest/download/SlideStill.exe)** · [Release notes and checksums](https://github.com/MingyueRiver/SlideStill/releases)
+
 ## Quick start
 
 You need Windows and **either desktop PowerPoint or a desktop version of WPS Presentation that supports COM automation**. A compatible WPS installation is enough. SlideStill processes presentations locally without uploading them.

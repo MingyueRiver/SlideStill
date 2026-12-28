@@ -22,6 +22,8 @@
   <img src="docs/preview.png" width="460" alt="定格主界面，默认选择 2560 像素、JPEG 均衡，关闭视频页转图片">
 </p>
 
+**[下载 Windows 版 EXE](https://github.com/MingyueRiver/SlideStill/releases/latest/download/SlideStill.exe)** · [版本记录与校验值](https://github.com/MingyueRiver/SlideStill/releases)
+
 ## 快速上手
 
 运行环境为 Windows，需安装 **PowerPoint 或支持 COM 自动化的 WPS 演示桌面版**。装有兼容的 WPS 即可使用。定格使用本机引擎处理文件，无需上传演示文稿。
